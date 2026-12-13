@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Rakkas&family=Aref+Ruqaa:wght@400;700&display=swap">
 <!-- الانترو: الستايل والسكريبت -->
 <script>
-  // بيظهر مرة واحدة في كل زيارة. لو عايزه يظهر كل مرة: امسح شرط sessionStorage
-  try { if (!sessionStorage.getItem('introSeen')) document.documentElement.classList.add('intro-on'); } catch (e) { document.documentElement.classList.add('intro-on'); }
+  // الانترو بيظهر كل مرة بتفتح فيها الموقع
+  document.documentElement.classList.add('intro-on');
 </script>
 <style>
   #intro{
@@ -378,7 +378,6 @@
 
   function finish() {
     if (done) return; done = true;
-    try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
     stopMusic();
     intro.classList.add('out');
     setTimeout(function () { root.classList.remove('intro-on'); intro.remove(); }, reduce ? 50 : 1050);
